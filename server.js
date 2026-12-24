@@ -14,7 +14,7 @@ app.use(cors({
 app.use(express.json());
 
 // 3. Connect MongoDB
-mongoose.connect("mongodb://localhost:27017/task_management")
+mongoose.connect("mongodb+srv://thamizhisaiarasi07_db_user:rFz2WZpI7cQcYJg7@cluster0.boki835.mongodb.net/task-management")
 .then(() => {
     console.log("MongoDB connected successfully!");
 
