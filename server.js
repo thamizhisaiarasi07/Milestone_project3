@@ -1,20 +1,17 @@
 
-// 1. Initialise Express
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 
 const app = express();
-const PORT = 5001;
+const PORT = process.env.PORT || 5001;
 
-// 2. Middleware
-app.use(cors({
-    origin: "http://localhost:3000"
-}));
+// 1. Middleware
+app.use(cors());
 app.use(express.json());
 
-// 3. Connect MongoDB
-mongoose.connect("mongodb+srv://thamizhisaiarasi07_db_user:rFz2WZpI7cQcYJg7@cluster0.boki835.mongodb.net/task-management")
+// 2. MongoDB Connection
+mongoose.connect(process.env.MONGO_URI)
 .then(() => {
     console.log("MongoDB connected successfully!");
 
@@ -22,9 +19,12 @@ mongoose.connect("mongodb+srv://thamizhisaiarasi07_db_user:rFz2WZpI7cQcYJg7@clus
         console.log(`Server running on port ${PORT}`);
     });
 })
-.catch(err => console.log("MongoDB connection error:", err));
+.catch(error => {
+    console.log("MongoDB connection error:", error.message);
+    process.exit(1);
+});
 
-// 4. Create Category Schema
+// 3. Category Schema
 const categorySchema = new mongoose.Schema({
     categoryId: Number,
     name: String,
@@ -33,7 +33,7 @@ const categorySchema = new mongoose.Schema({
 
 const Category = mongoose.model("Category", categorySchema, "categories");
 
-// 5. Create User Schema
+// 4. User Schema
 const userSchema = new mongoose.Schema({
     userId: Number,
     name: String,
@@ -43,7 +43,7 @@ const userSchema = new mongoose.Schema({
 
 const User = mongoose.model("User", userSchema, "users");
 
-// 6. Create Task Schema
+// 5. Task Schema
 const taskSchema = new mongoose.Schema({
     taskId: Number,
     title: String,
@@ -59,12 +59,12 @@ const taskSchema = new mongoose.Schema({
 
 const Task = mongoose.model("Task", taskSchema, "tasks");
 
-// 7. Health Check
+// 6. Health Check
 app.get("/", (req, res) => {
     res.send("Task Management System is running successfully.");
 });
 
-// 8. Add Category
+// 7. Add Category
 app.post("/categories", async (req, res) => {
     try {
         const category = new Category(req.body);
@@ -76,7 +76,7 @@ app.post("/categories", async (req, res) => {
     }
 });
 
-// 9. Fetch All Categories
+// 8. Fetch All Categories
 app.get("/categories", async (req, res) => {
     try {
         const output = await Category.find();
@@ -86,7 +86,7 @@ app.get("/categories", async (req, res) => {
     }
 });
 
-// 10. Fetch Category by ID
+// 9. Fetch Category by ID
 app.get("/categories/:id", async (req, res) => {
     try {
         const idd = parseInt(req.params.id);
@@ -102,7 +102,7 @@ app.get("/categories/:id", async (req, res) => {
     }
 });
 
-// 11. Delete Category
+// 10. Delete Category
 app.delete("/categories/:id", async (req, res) => {
     try {
         const idd = parseInt(req.params.id);
@@ -118,7 +118,7 @@ app.delete("/categories/:id", async (req, res) => {
     }
 });
 
-// 12. Add User
+// 11. Add User
 app.post("/users", async (req, res) => {
     try {
         const user = new User(req.body);
@@ -130,7 +130,7 @@ app.post("/users", async (req, res) => {
     }
 });
 
-// 13. Fetch All Users
+// 12. Fetch All Users
 app.get("/users", async (req, res) => {
     try {
         const output = await User.find();
@@ -140,7 +140,7 @@ app.get("/users", async (req, res) => {
     }
 });
 
-// 14. Fetch User by ID
+// 13. Fetch User by ID
 app.get("/users/:id", async (req, res) => {
     try {
         const idd = parseInt(req.params.id);
@@ -156,7 +156,7 @@ app.get("/users/:id", async (req, res) => {
     }
 });
 
-// 15. Delete User
+// 14. Delete User
 app.delete("/users/:id", async (req, res) => {
     try {
         const idd = parseInt(req.params.id);
@@ -172,7 +172,7 @@ app.delete("/users/:id", async (req, res) => {
     }
 });
 
-// 16. Add Task
+// 15. Add Task
 app.post("/tasks", async (req, res) => {
     try {
         const task = new Task(req.body);
@@ -187,7 +187,7 @@ app.post("/tasks", async (req, res) => {
     }
 });
 
-// 17. Fetch All Tasks
+// 16. Fetch All Tasks
 app.get("/tasks", async (req, res) => {
     try {
         const output = await Task.find();
@@ -197,7 +197,7 @@ app.get("/tasks", async (req, res) => {
     }
 });
 
-// 18. Fetch Task by ID
+// 17. Fetch Task by ID
 app.get("/tasks/:id", async (req, res) => {
     try {
         const idd = parseInt(req.params.id);
@@ -213,7 +213,7 @@ app.get("/tasks/:id", async (req, res) => {
     }
 });
 
-// 19. Delete Task
+// 18. Delete Task
 app.delete("/tasks/:id", async (req, res) => {
     try {
         const idd = parseInt(req.params.id);
